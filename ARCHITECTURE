@@ -1,0 +1,61 @@
+# Architecture
+
+## Overview
+Nextstep.edu has three layers:
+1. **Frontend** - a responsive web app with dark/light mode and three role views (student, mentor, admin).
+2. **Backend** - a FastAPI service exposing REST APIs, backed by SQLite (PostgreSQL-ready).
+3. **Scoring engine** (`backend/scoring.py`) - rule-based and weighted. It decides *what* students should do. An LLM is only used to explain results and give interview feedback.
+
+## Why rules first, LLM second
+Ranking actions with an LLM alone would be unpredictable and hard to defend. Our priority is a transparent formula, so every action can show a clear reason.
+
+## Next Best Action priority
+priority = 0.4 x urgency + 0.3 x impact + 0.2 x fit + 0.1 x effort bonus
+
+- **Urgency:** how soon the deadline, exam or attendance risk bites
+- **Impact:** how much the action improves the student's outcomes
+- **Fit:** how well it matches their free time and interests
+- **Effort bonus:** shorter tasks score slightly higher
+
+Actions come from weak subjects, attendance risk, exams, deadlines, skill gaps vs. career goal, and campus events. Events that clash with an exam are removed.
+
+## Overload detector
+The engine keeps the top 4-6 actions that fit the student's free minutes this week. It reports a workload percentage, flags the week as overloaded above 100%, and lists the actions it deferred.
+
+## Placement readiness score (0-100)
+| Component | Weight |
+|---|---|
+| Academics | 25% |
+| Coding practice | 30% |
+| Aptitude | 20% |
+| Mock interview | 25% |
+
+The "top 3 actions" are the components where a 10-point gain would raise the total score most. Each mock interview result blends into the interview component, so the score updates live.
+
+## Attendance predictor
+Lectures needed to reach 75%: n = ceil((0.75 x total - attended) / 0.25)
+
+It also reports how many lectures a student can still skip while staying at 75%.
+
+## Mentor risk status
+- **Red:** attendance under 70% or average score under 50
+- **Yellow:** attendance under 78% or average score under 62
+- **Green:** everything else
+
+Each status comes with a suggested intervention, and a one-click nudge is sent as a simulated Telegram message.
+
+## Data model
+`users`, `subjects`, `deadlines`, `exams`, `events`, `nudges` (see `backend/main.py`).
+
+## API summary
+| Endpoint | Purpose |
+|---|---|
+| POST /api/login/{role} | Demo login |
+| GET /api/student/{id}/feed | Weekly action feed + workload |
+| GET /api/student/{id}/readiness | Score, breakdown, top actions |
+| GET /api/student/{id}/attendance | 75% predictor |
+| POST /api/student/{id}/study-plan | Timetable from free slots |
+| POST /api/student/{id}/interview | Score an answer |
+| GET /api/mentor/{id}/mentees | Risk list |
+| POST /api/mentor/nudge/{id} | Send nudge |
+| GET /api/admin/analytics | Campus analytics |
