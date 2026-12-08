@@ -1,0 +1,18 @@
+# Roadmap
+
+## Done
+- Action prioritisation engine
+- Placement readiness score
+- Attendance predictor and study planner
+- Mock interview scoring
+- Mentor risk dashboard and nudges
+- Admin analytics
+
+## Next
+- [ ] Connect the frontend to the FastAPI backend
+- [ ] Resume analyzer (ATS score, missing skills)
+- [ ] Notes-based academic chatbot (RAG)
+- [ ] Peer matching for study buddies
+- [ ] Event QR check-in and auto-generated certificates
+- [ ] Real Telegram/WhatsApp notifications
+- [ ] LMS integration for live attendance and grades
