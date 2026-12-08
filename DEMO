@@ -1,0 +1,18 @@
+# Demo Guide (3 minutes)
+
+## Demo accounts
+| Role | Login |
+|---|---|
+| Student | Student (demo) |
+| Mentor | Mentor (demo) |
+| Admin | Admin (demo) |
+
+## Walkthrough
+1. **Student feed (0:00-0:45)** - Log in as a student. The feed shows 4-6 prioritized actions, each with a reason and time estimate.
+2. **Add to calendar (0:45-1:15)** - Tap an action to add it to the calendar.
+3. **Mock interview (1:15-2:00)** - Answer a question and watch the readiness score update.
+4. **Mentor dashboard (2:00-2:30)** - Switch roles. At-risk students are flagged red with a suggested intervention. Send a nudge.
+5. **Admin analytics (2:30-3:00)** - Campus-wide readiness, attendance by department and events.
+
+## Sample data
+30 students, 3 mentors, 10 events. About 6 students are deliberately at risk so the mentor view has something to show.
